@@ -1,0 +1,97 @@
+{
+ "1": {
+  "inputs": {
+   "ckpt_name": "NoobAI-XL-v1.1.safetensors"
+  },
+  "class_type": "CheckpointLoaderSimple"
+ },
+ "3": {
+  "inputs": {
+   "cfg": 5.5,
+   "seed": 20260842,
+   "model": [
+    "1",
+    0
+   ],
+   "steps": 28,
+   "denoise": 0.35,
+   "negative": [
+    "7",
+    0
+   ],
+   "positive": [
+    "6",
+    0
+   ],
+   "scheduler": "simple",
+   "latent_image": [
+    "11",
+    0
+   ],
+   "sampler_name": "euler"
+  },
+  "class_type": "KSampler"
+ },
+ "6": {
+  "inputs": {
+   "clip": [
+    "1",
+    1
+   ],
+   "text": "masterpiece, best quality, absurdres, highres, 1girl, solo, pixie, short hair, pixie cut, iridescent hair, pink and violet gradient hair, aqua highlights, (small elf ears:1.3), (delicate pointed ears:1.2), (ears close to head:1.2), heterochromia, cyan eyes, purple eyes, (indignant pout:1.3), (angry brows:1.2), (huffs:1.1), exasperated expression, looking to the side, medium breasts, slim waist, long legs, pale skin, nipples, nude, standing straight, symmetrical pose, legs together, feet side by side, arms at sides, front view, full body, feet visible, simple light gray background, studio lighting"
+  },
+  "class_type": "CLIPTextEncode"
+ },
+ "7": {
+  "inputs": {
+   "clip": [
+    "1",
+    1
+   ],
+   "text": "worst quality, low quality, lowres, blurry, watermark, signature, text, bad anatomy, bad hands, extra fingers, fused fingers, extra arms, multiple girls, two girls, mirror, 1boy, clothes, clothing, wings, headphones, (protruding ears:1.3), (ears sticking out sideways:1.3), (large ears:1.2), (long ears:1.2), human ears, round ears, (crooked eyes:1.2), (crossed eyes:1.2), (wandering eye:1.2), misaligned eyes, complex background, gradient background, neon, glow, particles, asymmetric pose, grain"
+  },
+  "class_type": "CLIPTextEncode"
+ },
+ "8": {
+  "inputs": {
+   "vae": [
+    "1",
+    2
+   ],
+   "samples": [
+    "3",
+    0
+   ]
+  },
+  "class_type": "VAEDecode"
+ },
+ "9": {
+  "inputs": {
+   "images": [
+    "8",
+    0
+   ],
+   "filename_prefix": "pixa_KANON_kaprizulya_povtor"
+  },
+  "class_type": "SaveImage"
+ },
+ "10": {
+  "inputs": {
+   "image": "pixa_canon_v2.png"
+  },
+  "class_type": "LoadImage"
+ },
+ "11": {
+  "inputs": {
+   "vae": [
+    "1",
+    2
+   ],
+   "pixels": [
+    "10",
+    0
+   ]
+  },
+  "class_type": "VAEEncode"
+ }
+}

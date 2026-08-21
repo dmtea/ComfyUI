@@ -1,0 +1,198 @@
+{
+ "1": {
+  "inputs": {
+   "ckpt_name": "NoobAI-XL-v1.1.safetensors"
+  },
+  "class_type": "CheckpointLoaderSimple"
+ },
+ "3": {
+  "inputs": {
+   "cfg": 5.5,
+   "seed": 20260811,
+   "model": [
+    "14",
+    0
+   ],
+   "steps": 30,
+   "denoise": 1.0,
+   "negative": [
+    "23",
+    1
+   ],
+   "positive": [
+    "23",
+    0
+   ],
+   "scheduler": "simple",
+   "latent_image": [
+    "5",
+    0
+   ],
+   "sampler_name": "euler"
+  },
+  "class_type": "KSampler"
+ },
+ "5": {
+  "inputs": {
+   "width": 768,
+   "height": 1920,
+   "batch_size": 1
+  },
+  "class_type": "EmptyLatentImage"
+ },
+ "6": {
+  "inputs": {
+   "clip": [
+    "1",
+    1
+   ],
+   "text": "masterpiece, best quality, absurdres, highres, 1girl, solo, pixie, short hair, pixie cut, iridescent hair, pink and violet gradient hair, aqua highlights, (small elf ears:1.3), (delicate pointed ears:1.2), (ears close to head:1.2), heterochromia, cyan eyes, purple eyes, mischievous smile, medium breasts, slim waist, long legs, pale skin, nipples, nude, full body, head to toe, feet visible, (plain flat light gray background:1.3), studio lighting"
+  },
+  "class_type": "CLIPTextEncode"
+ },
+ "7": {
+  "inputs": {
+   "clip": [
+    "1",
+    1
+   ],
+   "text": "worst quality, low quality, lowres, blurry, watermark, signature, text, bad anatomy, bad hands, extra fingers, fused fingers, extra arms, multiple girls, two girls, mirror, 1boy, clothes, clothing, wings, headphones, (protruding ears:1.3), (ears sticking out sideways:1.3), (large ears:1.2), (long ears:1.2), human ears, round ears, (crooked eyes:1.2), (crossed eyes:1.2), misaligned eyes, (out of frame:1.2), (cropped head:1.2), (cropped feet:1.2), complex background, gradient background, neon, glow, particles, grain"
+  },
+  "class_type": "CLIPTextEncode"
+ },
+ "8": {
+  "inputs": {
+   "vae": [
+    "1",
+    2
+   ],
+   "samples": [
+    "3",
+    0
+   ]
+  },
+  "class_type": "VAEDecode"
+ },
+ "9": {
+  "inputs": {
+   "images": [
+    "8",
+    0
+   ],
+   "filename_prefix": "pixa_v17_hardpose"
+  },
+  "class_type": "SaveImage"
+ },
+ "13": {
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "preset": "PLUS FACE (portraits)"
+  },
+  "class_type": "IPAdapterUnifiedLoader"
+ },
+ "14": {
+  "inputs": {
+   "image": [
+    "40",
+    0
+   ],
+   "model": [
+    "13",
+    0
+   ],
+   "end_at": 1.0,
+   "weight": 0.6,
+   "start_at": 0.5,
+   "ipadapter": [
+    "13",
+    1
+   ],
+   "weight_type": "prompt is more important",
+   "combine_embeds": "concat",
+   "embeds_scaling": "V only",
+   "weight_faceidv2": false
+  },
+  "class_type": "IPAdapter"
+ },
+ "20": {
+  "inputs": {
+   "control_net_name": "control-lora-depth-rank256.safetensors"
+  },
+  "class_type": "ControlNetLoader"
+ },
+ "21": {
+  "inputs": {
+   "control_net_name": "control-lora-canny-rank256.safetensors"
+  },
+  "class_type": "ControlNetLoader"
+ },
+ "22": {
+  "inputs": {
+   "image": [
+    "30",
+    0
+   ],
+   "negative": [
+    "7",
+    0
+   ],
+   "positive": [
+    "6",
+    0
+   ],
+   "strength": 0.9,
+   "control_net": [
+    "20",
+    0
+   ],
+   "end_percent": 1.0,
+   "start_percent": 0.0
+  },
+  "class_type": "ControlNetApplyAdvanced"
+ },
+ "23": {
+  "inputs": {
+   "image": [
+    "31",
+    0
+   ],
+   "negative": [
+    "22",
+    1
+   ],
+   "positive": [
+    "22",
+    0
+   ],
+   "strength": 0.0,
+   "control_net": [
+    "21",
+    0
+   ],
+   "end_percent": 0.85,
+   "start_percent": 0.0
+  },
+  "class_type": "ControlNetApplyAdvanced"
+ },
+ "30": {
+  "inputs": {
+   "image": "pose_salute_depth_full.png"
+  },
+  "class_type": "LoadImage"
+ },
+ "31": {
+  "inputs": {
+   "image": "pose_salute_canny.png"
+  },
+  "class_type": "LoadImage"
+ },
+ "40": {
+  "inputs": {
+   "image": "PIXSA_CANON.png"
+  },
+  "class_type": "LoadImage"
+ }
+}

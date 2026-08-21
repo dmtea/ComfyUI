@@ -1,0 +1,61 @@
+{
+  "3": {
+    "inputs": {
+      "cfg": 5.5,
+      "seed": 0,
+      "model": ["4", 0],
+      "steps": 28,
+      "denoise": 1.0,
+      "negative": ["7", 0],
+      "positive": ["6", 0],
+      "scheduler": "simple",
+      "latent_image": ["5", 0],
+      "sampler_name": "euler"
+    },
+    "class_type": "KSampler"
+  },
+  "4": {
+    "inputs": {
+      "ckpt_name": "NoobAI-XL-v1.1.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple"
+  },
+  "5": {
+    "inputs": {
+      "width": 832,
+      "height": 1216,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage"
+  },
+  "6": {
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "masterpiece, best_quality, very_aesthetic, absurdres, highres, 1girl, solo, pixie, digital_fairy, short_hair, pixie_cut, longer_front_locks, side_locks, iridescent_hair, pearlescent_hair, pink_to_violet_gradient_hair, aqua_highlights, shimmering_hair, glowing_eyes, heterochromia, one_cyan_eye_one_purple_eye, medium_breasts, slim_waist, shapely_body, pale_skin, sensual, alluring, teasing_expression, playful, bare_shoulders, sundress, sleeveless_dress, flowing_skirt, headphones_around_neck, digital_glow, holographic_pixie_wings, glitch_effect, floating_code, terminal_background, neon_lighting, cyan_and_purple_neon, mischievous_smile, confident, looking_at_viewer, dynamic_pose, dark_background, particles, bokeh",
+      "class_type": "CLIPTextEncode"
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "7": {
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "worst_quality, low_quality, normal_quality, lowres, jpeg_artifacts, blurry, watermark, signature, text, censored, bad_anatomy, bad_hands, missing_fingers, extra_fingers, fused_fingers, poorly_drawn_face, deformed, ugly, mutation, 3d, realistic, photorealistic, 1boy, multiple_girls, halo, angel_halo, headband, nun, habit, religious",
+      "class_type": "CLIPTextEncode"
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "8": {
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    },
+    "class_type": "VAEDecode"
+  },
+  "9": {
+    "inputs": {
+      "images": ["8", 0],
+      "filename_prefix": "pixa_v1"
+    },
+    "class_type": "SaveImage"
+  }
+}

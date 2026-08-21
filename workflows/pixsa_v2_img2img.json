@@ -1,0 +1,66 @@
+{
+  "3": {
+    "inputs": {
+      "cfg": 5.5,
+      "seed": 0,
+      "model": ["4", 0],
+      "steps": 28,
+      "denoise": 0.62,
+      "negative": ["7", 0],
+      "positive": ["6", 0],
+      "scheduler": "simple",
+      "latent_image": ["11", 0],
+      "sampler_name": "euler"
+    },
+    "class_type": "KSampler"
+  },
+  "4": {
+    "inputs": {
+      "ckpt_name": "NoobAI-XL-v1.1.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple"
+  },
+  "10": {
+    "inputs": {
+      "image": "pixsa_canon.png"
+    },
+    "class_type": "LoadImage"
+  },
+  "11": {
+    "inputs": {
+      "pixels": ["10", 0],
+      "vae": ["4", 2]
+    },
+    "class_type": "VAEEncode"
+  },
+  "6": {
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "OUTFIT_PLACEHOLDER",
+      "class_type": "CLIPTextEncode"
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "7": {
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "worst_quality, low_quality, normal_quality, lowres, jpeg_artifacts, blurry, watermark, signature, text, censored, bad_anatomy, bad_hands, missing_fingers, extra_fingers, fused_fingers, extra_arms, extra_hands, multiple_arms, poorly_drawn_face, deformed, ugly, mutation, 3d, realistic, photorealistic, 1boy, multiple_girls, halo, angel_halo, headband, nun, habit, religious",
+      "class_type": "CLIPTextEncode"
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "8": {
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    },
+    "class_type": "VAEDecode"
+  },
+  "9": {
+    "inputs": {
+      "images": ["8", 0],
+      "filename_prefix": "pixa_v2"
+    },
+    "class_type": "SaveImage"
+  }
+}

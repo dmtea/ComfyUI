@@ -2,7 +2,7 @@
 # Синк: workflows/ (API-оригиналы, рабочие для /prompt) -> UI-библиотека ComfyUI (конверт api2ui)
 # Правило DM: любая правка workflow -> запуск этого скрипта -> UI обновлён сам.
 set -e
-WDIR=/home/dm/Projects/orchestra-backends/comfyui/workflows
+WDIR="$(cd "$(dirname "$0")" && pwd)"
 UIDIR=/mnt/data/comfyui-user/default/workflows
 
 python3 - "$WDIR" "$UIDIR" <<'EOF'
